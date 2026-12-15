@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { IDENTITY, CONTACT } from "@/data/content";
 import { ArrowDown, Play } from "lucide-react";
+import PixelSnow from "./PixelSnow";
 
 export default function Hero() {
   const [videoFailed, setVideoFailed] = useState(false);
@@ -42,6 +43,29 @@ export default function Hero() {
         </div>
         <div className="bg-grid absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink-900/70 via-transparent to-ink-900" />
+        {/* 像素雪背景动效：WebGL2 渲染，不遮挡首屏交互 */}
+        <div className="pointer-events-none absolute inset-0 z-[1]">
+          <PixelSnow
+            color="#ffffff"
+            variant="snowflake"
+            density={0.5}
+            speed={1}
+            wind={0.25}
+            flakeSize={1}
+            pixelSize={3}
+            glow={0.8}
+            mouseInteraction
+            sway={0.5}
+            twinkle={0.35}
+            accumulate={false}
+            depth={0.6}
+            brightness={1}
+            fade={0}
+            opacity={1}
+            intro
+            lightMode={false}
+          />
+        </div>
       </div>
 
       {/* 中央大标题 */}
