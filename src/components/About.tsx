@@ -13,11 +13,42 @@ import {
   MapPin
 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import AeroShards from "./AeroShards";
 
 export default function About() {
   return (
     <section id="about" className="relative py-32">
-      <div className="mx-auto max-w-shell px-10">
+      {/* 背景层：WebGPU 玻璃碎片动效，不遮挡内容交互 */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <AeroShards
+          shardColor="#84cc16"
+          accentColor="#ffffff"
+          placement="full"
+          material="glass"
+          markers="plus"
+          count={1300}
+          depthOfField={0.75}
+          vignette={0.3}
+          mouseInteraction
+          pulseOnClick
+          holdToGather
+          lightMode={false}
+          shardSize={1}
+          spread={1}
+          twist={1}
+          billow={1}
+          speed={1}
+          scale={1}
+          glow={0.35}
+          grain={0.06}
+          intro
+          mouseStrength={0.6}
+          parallax={0.5}
+          paused={false}
+          onError={(error) => console.error("AeroShards error:", error)}
+        />
+      </div>
+      <div className="relative z-10 mx-auto max-w-shell px-10">
         <SectionHeading index="01" label="ABOUT" title="个人经历" />
 
         <div className="mt-16 grid grid-cols-12 gap-10">
