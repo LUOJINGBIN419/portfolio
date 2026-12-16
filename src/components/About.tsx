@@ -46,25 +46,25 @@ export default function About() {
       {/* 背景层：WebGPU 玻璃碎片动效，不遮挡内容交互 */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <AeroShards
-          shardColor="#84cc16"
-          accentColor="#ffffff"
+          shardColor="#73b115"
+          accentColor="#000000"
           placement="full"
           material="glass"
           markers="plus"
-          count={1400}
-          depthOfField={0.55}
-          vignette={0.2}
+          count={1300}
+          depthOfField={0.75}
+          vignette={0.3}
           mouseInteraction
           pulseOnClick
           holdToGather
           lightMode={false}
-          shardSize={1.15}
+          shardSize={1}
           spread={1}
           twist={1}
           billow={1}
           speed={1}
           scale={1}
-          glow={0.55}
+          glow={0.35}
           grain={0.06}
           intro
           mouseStrength={0.6}
