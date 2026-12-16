@@ -1,3 +1,5 @@
+import { useState } from "react";
+import type { CSSProperties } from "react";
 import {
   CONTACT,
   EDUCATION,
@@ -15,7 +17,30 @@ import {
 import SectionHeading from "./SectionHeading";
 import AeroShards from "./AeroShards";
 
+const FALLBACK_SHARDS = [
+  [8, 18, -24, 0],
+  [22, 62, 18, -2],
+  [38, 10, -12, -5],
+  [54, 78, 30, -8],
+  [70, 26, -32, -11],
+  [86, 58, 14, -3],
+  [14, 88, 22, -6],
+  [32, 40, -18, -1],
+  [48, 92, 8, -9],
+  [62, 50, 26, -4],
+  [78, 84, -20, -7],
+  [92, 12, 34, -12],
+  [5, 52, 12, -2],
+  [27, 76, -28, -10],
+  [44, 30, 20, -5],
+  [58, 8, -14, -3],
+  [74, 68, 32, -8],
+  [95, 40, -26, -6]
+];
+
 export default function About() {
+  const [shardFailed, setShardFailed] = useState(false);
+
   return (
     <section id="about" className="relative py-32">
       {/* 背景层：WebGPU 玻璃碎片动效，不遮挡内容交互 */}
@@ -45,8 +70,25 @@ export default function About() {
           mouseStrength={0.6}
           parallax={0.5}
           paused={false}
-          onError={(error) => console.error("AeroShards error:", error)}
+          onError={() => setShardFailed(true)}
         />
+        {shardFailed && (
+          <div className="aero-shards-fallback" aria-hidden="true">
+            {FALLBACK_SHARDS.map(([top, left, rotate, delay], i) => (
+              <span
+                key={i}
+                style={
+                  {
+                    top: `${top}%`,
+                    left: `${left}%`,
+                    "--rot": `${rotate}deg`,
+                    animationDelay: `${delay}s`
+                  } as CSSProperties
+                }
+              />
+            ))}
+          </div>
+        )}
       </div>
       <div className="relative z-10 mx-auto max-w-shell px-10">
         <SectionHeading index="01" label="ABOUT" title="个人经历" />
