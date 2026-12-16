@@ -51,20 +51,20 @@ export default function About() {
           placement="full"
           material="glass"
           markers="plus"
-          count={1300}
-          depthOfField={0.75}
-          vignette={0.3}
+          count={1400}
+          depthOfField={0.55}
+          vignette={0.2}
           mouseInteraction
           pulseOnClick
           holdToGather
           lightMode={false}
-          shardSize={1}
+          shardSize={1.15}
           spread={1}
           twist={1}
           billow={1}
           speed={1}
           scale={1}
-          glow={0.35}
+          glow={0.55}
           grain={0.06}
           intro
           mouseStrength={0.6}
@@ -91,6 +91,8 @@ export default function About() {
         )}
       </div>
       <div className="relative z-10 mx-auto max-w-shell px-10">
+        {/* 文字衬底：压暗碎片，保证正文清晰可读 */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-ink-900/70 backdrop-blur-[3px]" />
         <SectionHeading index="01" label="ABOUT" title="个人经历" />
 
         <div className="mt-16 grid grid-cols-12 gap-10">
