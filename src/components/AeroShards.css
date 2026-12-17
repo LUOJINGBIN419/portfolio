@@ -33,7 +33,7 @@
     rgba(0, 0, 0, 0.15) 100%
   );
   clip-path: polygon(8% 0%, 100% 18%, 86% 100%, 0% 76%);
-  filter: drop-shadow(0 0 10px rgba(115, 177, 21, 0.5));
+  filter: blur(0.5px) drop-shadow(0 0 10px rgba(115, 177, 21, 0.5));
   opacity: 0.55;
   transform: rotate(var(--rot));
   animation: aero-shard-drift 13s ease-in-out infinite alternate;
