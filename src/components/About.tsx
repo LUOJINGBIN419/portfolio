@@ -52,7 +52,7 @@ export default function About() {
           material="glass"
           markers="plus"
           count={1300}
-          depthOfField={0.75}
+          depthOfField={0}
           vignette={0.3}
           mouseInteraction
           pulseOnClick
@@ -92,7 +92,7 @@ export default function About() {
       </div>
       <div className="relative z-10 mx-auto max-w-shell px-10">
         {/* 文字衬底：压暗碎片，保证正文清晰可读 */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-ink-900/70 backdrop-blur-[3px]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-ink-900/75" />
         <SectionHeading index="01" label="ABOUT" title="个人经历" />
 
         <div className="mt-16 grid grid-cols-12 gap-10">
