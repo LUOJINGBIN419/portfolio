@@ -2,6 +2,7 @@ import { useState } from "react";
 import { IDENTITY, CONTACT } from "@/data/content";
 import { ArrowDown, Play } from "lucide-react";
 import PixelSnow from "./PixelSnow";
+import FaultyTerminal from "./FaultyTerminal";
 
 export default function Hero() {
   const [videoFailed, setVideoFailed] = useState(false);
@@ -41,6 +42,34 @@ export default function Hero() {
             />
           )}
         </div>
+        {/* 终端故障艺术背景动效：WebGL2 渲染，置于雪景之下且不遮挡交互 */}
+        <div className="pointer-events-none absolute inset-0 opacity-60">
+          <FaultyTerminal
+            tint="#A7EF9E"
+            glyphs="blocks"
+            scale={1.5}
+            digitSize={1.2}
+            timeScale={0.5}
+            brightness={0.75}
+            glow={0.5}
+            persistence={0.5}
+            mouseStrength={0.5}
+            mouseGlow={0.6}
+            curvature={0.1}
+            vignette={0.25}
+            clickEffect="glitch"
+            scramble={0.5}
+            scanlineIntensity={0.5}
+            glitchAmount={1}
+            flickerAmount={1}
+            noiseAmp={1}
+            chromaticAberration={0}
+            mouseReact
+            pageLoadAnimation
+            pause={false}
+            lightMode={false}
+          />
+        </div>
         <div className="bg-grid absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink-900/70 via-transparent to-ink-900" />
         {/* 像素雪背景动效：WebGL2 渲染，不遮挡首屏交互 */}
@@ -70,6 +99,8 @@ export default function Hero() {
 
       {/* 中央大标题 */}
       <div className="relative z-10 mx-auto flex w-full max-w-shell flex-1 flex-col justify-center px-10">
+        {/* 文字可读性遮罩：左侧压暗，右侧保留完整终端动效 */}
+        <div className="pointer-events-none absolute inset-y-0 -left-10 -right-10 -z-10 bg-gradient-to-r from-ink-900/85 via-ink-900/40 to-transparent" />
         <div className="mb-8 flex items-center gap-4">
           <span className="h-px w-12 bg-volt" />
           <span className="font-mono text-xs tracking-[0.35em] text-volt">
